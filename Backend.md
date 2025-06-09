@@ -892,6 +892,63 @@ SecurityTrait - это трейт, предоставляющий общую ф�
 
 ---
 
+### **Entity и Repository**
 
+#### **Entity (Сущности)**
+- **Назначение**: Классы, представляющие таблицы в базе данных (Doctrine ORM).
+- **Где**: `/src/Entity/`
+- **Особенности**:
+  - Аннотации/атрибуты (`#[ORM\Entity]`, `#[ORM\Column]`) определяют структуру БД.
+  - Содержат геттеры/сеттеры для работы с данными.
+  - Могут включать связи (`OneToMany`, `ManyToOne` и т.д.).
+- **Пример**:  
+  ```php
+  #[ORM\Entity]
+  class User {
+      #[ORM\Id]
+      #[ORM\GeneratedValue]
+      private ?int $id = null;
+      
+      #[ORM\Column(length: 255)]
+      private string $name;
+      
+      // Геттеры/сеттеры...
+  }
+  ```
+
+---
+
+#### **Repository (Репозитории)**
+- **Назначение**: Классы для запросов к БД (аналог DAO).
+- **Где**: `/src/Repository/` (обычно создаются автоматически).
+- **Особенности**:
+  - Наследуются от `ServiceEntityRepository`.
+  - Содержат кастомные SQL/DQL-запросы (например, `findByEmail()`).
+  - Используются в сервисах/контроллерах через DI.
+- **Пример**:
+  ```php
+  class UserRepository extends ServiceEntityRepository {
+      public function findByEmail(string $email): ?User {
+          return $this->findOneBy(['email' => $email]);
+      }
+  }
+  ```
+
+---
+
+### **Связь Entity и Repository**
+- Doctrine автоматически создает репозитории для сущностей.
+- В контроллерах/сервисах репозитории внедряются через конструктор:
+  ```php
+  public function __construct(private UserRepository $userRepo) {}
+  ```
+- Запросы выполняются через репозиторий:
+  ```php
+  $user = $this->userRepo->find(1); // Найти пользователя по ID
+  ```
+
+**Итог**:  
+- **Entity** — описание структуры данных.  
+- **Repository** — работа с базой (поиск, фильтрация, кастомные запросы).
 
 

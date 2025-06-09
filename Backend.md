@@ -377,10 +377,6 @@ CourseUser - представляет связь пользователя с к�
 
 ---
 
-Вот документация для `LessonController` в запрошенном формате:
-
----
-
 ### LessonController
 
 #### Общая информация
@@ -887,20 +883,6 @@ SecurityTrait - это трейт, предоставляющий общую ф�
 - Бросает стандартные Symfony-исключения для обработки ошибок аутентификации
 - Требует, чтобы класс, использующий трейт, имел метод getUser()
 
-#### Пример использования
-
-```php
-class SomeController extends AbstractController
-{
-    use SecurityTrait;
-
-    public function someAction()
-    {
-        $user = $this->getCurrentUser();
-        // ... работа с пользователем
-    }
-}
-```
 
 #### Примечания
 
@@ -909,5 +891,7 @@ class SomeController extends AbstractController
 3. Разделяет понятия AuthUser (сущность безопасности) и User (бизнес-сущность пользователя)
 
 ---
+
+
 
 
